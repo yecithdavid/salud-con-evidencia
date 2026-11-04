@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Pacientes</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Listado de Pacientes</h1>
+
+    <div class="actions">
+        <a th:href="@{/pacientes/nuevo}" class="btn btn-primary">Nuevo Paciente</a>
+        <a th:href="@{/citas}" class="btn btn-secondary">Ver Citas</a>
+        <a th:href="@{/tratamientos}" class="btn btn-secondary">Ver Tratamientos</a>
+        <a th:href="@{/}" class="btn btn-home">Menú Principal</a>
+    </div>
+
+    <!-- Marco contenedor para evitar que las columnas salgan de la tarjeta -->
+    <div class="table-container">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Apellidos</th>
+                <th>Nombre</th>
+                <th>Edad</th>
+                <th>Sexo</th>
+                <th>Dirección</th>
+                <th>Email</th>
+                <th>Teléfono</th>
+                <th>Tipo</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(pacientes)}">
+                <td colspan="10" style="text-align: center; color: #64748b;">No hay pacientes registrados.</td>
+            </tr>
+            <tr th:each="p : ${pacientes}">
+                <td th:text="${p.id}"></td>
+                <td th:text="${p.apellidos}"></td>
+                <td th:text="${p.nombre}"></td>
+                <td th:text="${p.edad}"></td>
+                <td th:text="${p.sexo}"></td>
+                <td th:text="${p.direccion}"></td>
+                <td th:text="${p.email}"></td>
+                <td th:text="${p.telefono}"></td>
+                <td th:text="${p.tipoPaciente}"></td>
+                <td>
+                    <a th:href="@{/pacientes/editar/{id}(id=${p.id})}" class="btn btn-primary" style="padding: 4px 10px; font-size: 11px; margin-right: 4px;">Editar</a>
+                    <form th:action="@{/pacientes/eliminar/{id}(id=${p.id})}" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-danger" style="padding: 4px 10px; font-size: 11px;">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

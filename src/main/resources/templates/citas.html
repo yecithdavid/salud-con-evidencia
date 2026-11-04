@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Citas</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Listado de Citas</h1>
+
+    <div class="actions">
+        <a th:href="@{/citas/nuevo}" class="btn btn-primary">Nueva Cita</a>
+        <a th:href="@{/pacientes}" class="btn btn-secondary">Ver Pacientes</a>
+        <a th:href="@{/tratamientos}" class="btn btn-secondary">Ver Tratamientos</a>
+        <a th:href="@{/}" class="btn btn-home">Menú Principal</a>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Fecha y Hora</th>
+                <th>Paciente</th>
+                <th>Tratamiento</th>
+                <th>Motivo</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(citas)}">
+                <td colspan="7" style="text-align: center; color: #64748b;">No hay citas registradas.</td>
+            </tr>
+            <tr th:each="c : ${citas}">
+                <td th:text="${c.id}"></td>
+                <td th:text="${c.fechaHora}"></td>
+                <td th:text="${c.paciente != null ? c.paciente.apellidos + ', ' + c.paciente.nombre : 'Sin paciente'}"></td>
+                <td th:text="${c.tratamiento != null ? c.tratamiento.nombre : 'Sin tratamiento'}"></td>
+                <td th:text="${c.motivo}"></td>
+                <td th:text="${c.estado}"></td>
+                <td>
+                    <a th:href="@{/citas/editar/{id}(id=${c.id})}" class="btn btn-primary" style="padding: 4px 10px; font-size: 11px; margin-right: 4px;">Editar</a>
+                    <form th:action="@{/citas/eliminar/{id}(id=${c.id})}" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-danger" style="padding: 4px 10px; font-size: 11px;">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

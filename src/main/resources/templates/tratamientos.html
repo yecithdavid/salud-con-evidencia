@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Tratamientos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Listado de Tratamientos</h1>
+
+    <div class="actions">
+        <a th:href="@{/tratamientos/nuevo}" class="btn btn-primary">Nuevo Tratamiento</a>
+        <a th:href="@{/pacientes}" class="btn btn-secondary">Ver Pacientes</a>
+        <a th:href="@{/citas}" class="btn btn-secondary">Ver Citas</a>
+        <a th:href="@{/}" class="btn btn-home">Menú Principal</a>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Duración (min)</th>
+                <th>Precio (€)</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(tratamientos)}">
+                <td colspan="6" style="text-align: center; color: #64748b;">No hay tratamientos registrados.</td>
+            </tr>
+            <tr th:each="t : ${tratamientos}">
+                <td th:text="${t.id}"></td>
+                <td th:text="${t.nombre}"></td>
+                <td th:text="${t.descripcion}"></td>
+                <td th:text="${t.duracionMinutos}"></td>
+                <td th:text="${t.precio}"></td>
+                <td>
+                    <a th:href="@{/tratamientos/editar/{id}(id=${t.id})}" class="btn btn-primary" style="padding: 4px 10px; font-size: 11px; margin-right: 4px;">Editar</a>
+                    <form th:action="@{/tratamientos/eliminar/{id}(id=${t.id})}" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-danger" style="padding: 4px 10px; font-size: 11px;">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

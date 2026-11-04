@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Paciente</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Alta / Edición de Paciente</h1>
+
+    <form th:action="@{/pacientes/guardar}" th:object="${paciente}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <div>
+            <label>Apellidos:</label>
+            <input type="text" th:field="*{apellidos}" required>
+        </div>
+
+        <div>
+            <label>Nombre:</label>
+            <input type="text" th:field="*{nombre}" required>
+        </div>
+
+        <div>
+            <label>Edad:</label>
+            <input type="number" th:field="*{edad}" required>
+        </div>
+
+        <div>
+            <label>Sexo:</label>
+            <select th:field="*{sexo}" required>
+                <option value="">Seleccione...</option>
+                <option th:each="s : ${T(com.infobaena.clinica.entity.Sexo).values()}"
+                        th:value="${s}" th:text="${s}"></option>
+            </select>
+        </div>
+
+        <div>
+            <label>Dirección:</label>
+            <input type="text" th:field="*{direccion}" required>
+        </div>
+
+        <div>
+            <label>Email:</label>
+            <input type="email" th:field="*{email}" required>
+        </div>
+
+        <div>
+            <label>Teléfono:</label>
+            <input type="text" th:field="*{telefono}" required>
+        </div>
+
+        <div>
+            <label>Tipo de Paciente:</label>
+            <select th:field="*{tipoPaciente}" required>
+                <option value="">Seleccione...</option>
+                <option th:each="tp : ${T(com.infobaena.clinica.entity.TipoPaciente).values()}"
+                        th:value="${tp}" th:text="${tp}"></option>
+            </select>
+        </div>
+
+        <div style="margin-top: 20px; display: flex; gap: 10px;">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a th:href="@{/pacientes}" class="btn btn-secondary">Volver</a>
+            <a th:href="@{/}" class="btn btn-home">Menú Principal</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

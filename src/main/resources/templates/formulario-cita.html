@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Cita</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Alta / Edición de Cita</h1>
+
+    <form th:action="@{/citas/guardar}" th:object="${cita}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <div>
+            <label>Fecha y Hora:</label>
+            <input type="datetime-local" th:field="*{fechaHora}" required>
+        </div>
+
+        <div>
+            <label>Paciente:</label>
+            <select th:field="*{paciente}" required>
+                <option value="">Seleccione un paciente...</option>
+                <option th:each="p : ${pacientes}"
+                        th:value="${p.id}"
+                        th:text="${p.apellidos + ', ' + p.nombre}"></option>
+            </select>
+        </div>
+
+        <div>
+            <label>Tratamiento:</label>
+            <select th:field="*{tratamiento}" required>
+                <option value="">Seleccione un tratamiento...</option>
+                <option th:each="t : ${tratamientos}"
+                        th:value="${t.id}"
+                        th:text="${t.nombre}"></option>
+            </select>
+        </div>
+
+        <div>
+            <label>Motivo:</label>
+            <input type="text" th:field="*{motivo}" placeholder="Especifique el motivo de la cita" required>
+        </div>
+
+        <div>
+            <label>Estado:</label>
+            <select th:field="*{estado}" required>
+                <option value="">Seleccione un estado...</option>
+                <option th:each="e : ${T(com.infobaena.clinica.entity.EstadoCita).values()}"
+                        th:value="${e}"
+                        th:text="${e}"></option>
+            </select>
+        </div>
+
+        <div style="margin-top: 20px; display: flex; gap: 10px;">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a th:href="@{/citas}" class="btn btn-secondary">Volver</a>
+            <a th:href="@{/}" class="btn btn-home">Menú Principal</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>
