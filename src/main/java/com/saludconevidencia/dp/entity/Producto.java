@@ -21,17 +21,17 @@ public class Producto {
     @Column(name = "linea", nullable = false, length = 100)
     private String linea;
 
-    @Column(name = "pv", nullable = false, precision = 10, scale = 2)
+    @Column(name = "VP", nullable = false, precision = 10, scale = 2)
     private BigDecimal pv; // Puntos de Valor
 
-    @Column(name = "bv", nullable = false, precision = 10, scale = 2)
-    private BigDecimal bv; // Volumen de Negocio
-
-    @Column(name = "precio_pvp", nullable = false, precision = 10, scale = 2)
-    private BigDecimal precioPvp; // Precio de Venta al Público
+    @Column(name = "VN", nullable = false, precision = 10, scale = 2)
+    private BigDecimal vn; // Volumen de Negocio
 
     @Column(name = "precio_coste_abo", nullable = false, precision = 10, scale = 2)
     private BigDecimal precioCosteAbo; // Precio con descuento de distribuidor
+
+    @Column(name = "precio_pvp", nullable = false, precision = 10, scale = 2)
+    private BigDecimal precioPvp; // Precio de Venta al Público
 
     @Column(name = "porcentaje_iva", nullable = false, precision = 5, scale = 2)
     private BigDecimal porcentajeIva;
@@ -43,15 +43,15 @@ public class Producto {
     public Producto() {
     }
 
-    public Producto(String skuAmway, String nombre, String linea, BigDecimal pv, BigDecimal bv,
-                    BigDecimal precioPvp, BigDecimal precioCosteAbo, BigDecimal porcentajeIva, String registroSanitario) {
+    public Producto(String skuAmway, String nombre, String linea, BigDecimal pv, BigDecimal vn,
+                    BigDecimal precioCosteAbo, BigDecimal precioPvp, BigDecimal porcentajeIva, String registroSanitario) {
         this.skuAmway = skuAmway;
         this.nombre = nombre;
         this.linea = linea;
         this.pv = pv;
-        this.bv = bv;
-        this.precioPvp = precioPvp;
+        this.vn = vn;
         this.precioCosteAbo = precioCosteAbo;
+        this.precioPvp = precioPvp;
         this.porcentajeIva = porcentajeIva;
         this.registroSanitario = registroSanitario;
     }
@@ -98,12 +98,20 @@ public class Producto {
         this.pv = pv;
     }
 
-    public BigDecimal getBv() {
-        return bv;
+    public BigDecimal getVn() {
+        return vn;
     }
 
-    public void setBv(BigDecimal bv) {
-        this.bv = bv;
+    public void setVn(BigDecimal vn) {
+        this.vn = vn;
+    }
+
+    public BigDecimal getPrecioCosteAbo() {
+        return precioCosteAbo;
+    }
+
+    public void setPrecioCosteAbo(BigDecimal precioCosteAbo) {
+        this.precioCosteAbo = precioCosteAbo;
     }
 
     public BigDecimal getPrecioPvp() {
@@ -112,14 +120,6 @@ public class Producto {
 
     public void setPrecioPvp(BigDecimal precioPvp) {
         this.precioPvp = precioPvp;
-    }
-
-    public BigDecimal getPrecioCosteAbo() {
-        return precioCosteAbo;
-    }
-
-    public void setPrecioCosteAbo(BigDecimal precioCosteAbo) {
-        this.precioCosteAbo = precioCoste_abo;
     }
 
     public BigDecimal getPorcentajeIva() {
