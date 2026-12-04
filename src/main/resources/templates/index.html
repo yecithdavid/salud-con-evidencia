@@ -1,39 +1,51 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
-    <title>Clínica - Panel Principal</title>
-    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salud con Evidencia</title>
+    <link rel="stylesheet" th:href="@{/static.css}">
 </head>
 <body>
-<div class="container" style="text-align: center; max-width: 1100px;">
-    <h1 style="border-bottom: none; margin-bottom: 10px;">🏥 Sistema de Gestión de Clínica</h1>
-    <p style="color: #64748b; margin-bottom: 40px; font-size: 16px;">Bienvenido al panel de control. Seleccione el módulo que desea gestionar:</p>
-
-    <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
-
-        <!-- Tarjeta Pacientes -->
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 30px; width: 300px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); text-align: left;">
-            <h3 style="color: #0f172a; margin-bottom: 10px; font-size: 20px;">🧑‍⚕️ Pacientes</h3>
-            <p style="color: #64748b; font-size: 14px; margin-bottom: 25px; line-height: 1.5;">Gestión de altas, datos personales y perfiles de pacientes.</p>
-            <a th:href="@{/pacientes}" class="btn btn-primary" style="width: 100%; text-align: center;">👤 Gestionar Pacientes</a>
+<header>
+    <nav>
+        <a th:href="@{/}">Salud con Evidencia</a>
+        <ul>
+            <li><a th:href="@{/inicio}">Inicio</a></li>
+            <li><a th:href="@{/clientes}">Clientes</a></li>
+            <li><a th:href="@{/productos}">Productos</a></li>
+            <li><a th:href="@{/pedidos}">Pedidos</a></li>
+            <li><a th:href="@{/consultas}">Consultas</a></li>
+            <li sec:authorize="hasAuthority('ADMIN') or hasRole('ADMIN')">
+                <a th:href="@{/usuarios}">Usuarios</a>
+            </li>
+        </ul>
+        <div sec:authorize="isAuthenticated()">
+            <span sec:authentication="name">Usuario</span>
+            <form th:action="@{/logout}" method="post" style="display:inline;">
+                <button type="submit">Cerrar sesión</button>
+            </form>
         </div>
-
-        <!-- Tarjeta Tratamientos -->
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 30px; width: 300px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); text-align: left;">
-            <h3 style="color: #0f172a; margin-bottom: 10px; font-size: 20px;">🩺 Tratamientos</h3>
-            <p style="color: #64748b; font-size: 14px; margin-bottom: 25px; line-height: 1.5;">Catálogo de servicios, descripciones y precios médicos.</p>
-            <a th:href="@{/tratamientos}" class="btn btn-primary" style="width: 100%; text-align: center;">💊 Gestionar Tratamientos</a>
+        <div sec:authorize="!isAuthenticated()">
+            <a th:href="@{/login}">Iniciar sesión</a>
         </div>
+    </nav>
+</header>
 
-        <!-- Tarjeta Citas -->
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 30px; width: 300px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); text-align: left;">
-            <h3 style="color: #0f172a; margin-bottom: 10px; font-size: 20px;">📋 Citas</h3>
-            <p style="color: #64748b; font-size: 14px; margin-bottom: 25px; line-height: 1.5;">Agenda, control de horarios y estados de citas médicas.</p>
-            <a th:href="@{/citas}" class="btn btn-primary" style="width: 100%; text-align: center;">📅 Gestionar Citas</a>
+<main>
+    <section>
+        <h1>Salud con Evidencia</h1>
+        <p>Gestión integral de clientes, productos, pedidos y consultas clínicas.</p>
+        <div>
+            <a th:href="@{/pedidos/nuevo}">Nuevo pedido</a>
+            <a th:href="@{/clientes}">Ver clientes</a>
+            <a th:href="@{/productos}">Ver productos</a>
         </div>
+    </section>
+</main>
 
-    </div>
-</div>
+<footer>
+    <p>&copy; 2026 Salud con Evidencia. Todos los derechos reservados.</p>
+</footer>
 </body>
 </html>
