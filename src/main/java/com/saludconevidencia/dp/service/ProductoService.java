@@ -30,4 +30,9 @@ public class ProductoService {
     public void eliminarProducto(Long id) {
         productoRepository.deleteById(id);
     }
+
+    // Método que soluciona el error en el controlador para buscar productos
+    public List<Producto> buscarProductosPorNombre(String nombre) {
+        return productoRepository.buscarProductosPorNombre(nombre);
+    }
 }

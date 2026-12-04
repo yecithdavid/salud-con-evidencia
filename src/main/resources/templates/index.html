@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+HEAD
 <html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
@@ -47,5 +48,115 @@
 <footer>
     <p>&copy; 2026 Salud con Evidencia. Todos los derechos reservados.</p>
 </footer>
+
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Gestión - Emprendimiento Amway</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans leading-normal tracking-normal min-h-screen flex flex-col justify-between">
+
+<div>
+    <!-- Barra Superior Única y Limpia -->
+    <nav class="bg-blue-900 text-white shadow-lg">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+
+            <!-- Logo y Título -->
+            <div class="flex items-center space-x-3">
+                <img th:src="@{/images/avatar.png}" alt="Logo Amway" class="h-10 w-auto bg-white rounded px-2 py-1 object-contain shadow">
+                <span class="text-xl font-bold tracking-wide">Gestión Negocio Amway</span>
+            </div>
+
+            <!-- Enlaces de navegación -->
+            <div class="space-x-4 text-sm font-semibold">
+                <a th:href="@{/productos}" class="hover:text-blue-200 transition">Catálogo</a>
+                <a th:href="@{/clientes}" class="hover:text-blue-200 transition">Clientes</a>
+                <a th:href="@{/pedidos}" class="hover:text-blue-200 transition">Pedidos</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Resto del contenido principal (Tarjetas de Productos, Clientes y Pedidos) ... -->
+    <!-- Contenido Principal -->
+    <div class="container mx-auto px-6 py-10 max-w-6xl">
+        <div class="bg-white rounded-lg shadow-md p-8 mb-8 border-l-4 border-blue-600">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Panel de Control Principal</h1>
+            <p class="text-gray-600">Administra tu inventario de productos, cartera de clientes y control de pedidos desde un solo lugar.</p>
+        </div>
+
+        <!-- Tarjetas de Módulos y Formularios -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            <!-- Módulo Productos -->
+            <div class="bg-white rounded-lg shadow-md p-6 flex flex-col justify-between hover:shadow-lg transition">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-bold text-blue-900">Productos</h2>
+                        <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded">Inventario</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-6">Consulta puntos (VP), volumen (VN), precios ABO y PVP, o añade nuevas referencias al catálogo.</p>
+                </div>
+                <div class="space-y-2">
+                    <a th:href="@{/productos}" class="block w-full text-center bg-gray-800 text-white py-2 rounded hover:bg-gray-900 transition font-semibold text-sm">
+                        Ver Catálogo
+                    </a>
+                    <a th:href="@{/productos/nuevo}" class="block w-full text-center bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition font-semibold text-sm">
+                        + Registrar Producto
+                    </a>
+                </div>
+            </div>
+
+            <!-- Módulo Clientes -->
+            <div class="bg-white rounded-lg shadow-md p-6 flex flex-col justify-between hover:shadow-lg transition">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-bold text-emerald-900">Clientes</h2>
+                        <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded">CRM</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-6">Gestiona los datos de contacto de tus clientes frecuentes, prospectos y compradores directos.</p>
+                </div>
+                <div class="space-y-2">
+                    <a th:href="@{/clientes}" class="block w-full text-center bg-gray-800 text-white py-2 rounded hover:bg-gray-900 transition font-semibold text-sm">
+                        Ver Clientes
+                    </a>
+                    <a th:href="@{/clientes/nuevo}" class="block w-full text-center bg-emerald-600 text-white py-2 rounded hover:bg-emerald-700 transition font-semibold text-sm">
+                        + Registrar Cliente
+                    </a>
+                </div>
+            </div>
+
+            <!-- Módulo Pedidos -->
+            <div class="bg-white rounded-lg shadow-md p-6 flex flex-col justify-between hover:shadow-lg transition">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-bold text-amber-900">Pedidos y Ventas</h2>
+                        <span class="bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-0.5 rounded">Facturación</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-6">Registra ventas realizadas, vincula clientes y lleva el seguimiento de tus puntos y volumen mensual.</p>
+                </div>
+                <div class="space-y-2">
+                    <a th:href="@{/pedidos}" class="block w-full text-center bg-gray-800 text-white py-2 rounded hover:bg-gray-900 transition font-semibold text-sm">
+                        Ver Historial de Pedidos
+                    </a>
+                    <a th:href="@{/pedidos/nuevo}" class="block w-full text-center bg-amber-600 text-white py-2 rounded hover:bg-amber-700 transition font-semibold text-sm">
+                        + Nuevo Pedido
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- Enlace rápido en tu barra de navegación o en el panel central -->
+<a th:href="@{/consultas}" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition font-semibold text-sm">
+    📊 Consultas y Reportes JPQL
+</a>
+<!-- Pie de página -->
+<footer class="bg-white border-t border-gray-200 py-4 text-center text-gray-500 text-sm">
+    Sistema de Gestión de Emprendimiento Amway
+</footer>
+
+>>>>>>> 794fd46 (Guardar cambios restantes del proyecto)
 </body>
 </html>

@@ -18,24 +18,52 @@
 
             <input type="hidden" th:field="*{clienteId}" />
 
-            <div>
-                <label class="block text-gray-700 font-semibold mb-1">Nombre Completo:</label>
-                <input type="text" th:field="*{nombre}" required class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-blue-500" placeholder="Ej. Juan Pérez">
+            <div th:if="${#fields.hasErrors('*')}" class="bg-red-50 border border-red-300 text-red-700 px-4 py-3 rounded text-sm">
+                Revisa los campos marcados antes de guardar.
             </div>
 
             <div>
-                <label class="block text-gray-700 font-semibold mb-1">Teléfono:</label>
-                <input type="text" th:field="*{telefono}" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-blue-500" placeholder="Ej. +34 600000000">
+                <label for="nombre" class="block text-gray-700 font-semibold mb-1">Nombre Completo:</label>
+                <input id="nombre"
+                       type="text"
+                       th:field="*{nombre}"
+                       th:classappend="${#fields.hasErrors('nombre')} ? 'border-red-500' : 'border-gray-300'"
+                       class="w-full border rounded px-3 py-2 focus:outline-none focus:border-blue-500"
+                       placeholder="Ej. Juan Pérez">
+                <p th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}" class="text-red-600 text-sm mt-1"></p>
             </div>
 
             <div>
-                <label class="block text-gray-700 font-semibold mb-1">Correo Electrónico:</label>
-                <input type="email" th:field="*{correo}" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-blue-500" placeholder="Ej. correo@example.com">
+                <label for="telefono" class="block text-gray-700 font-semibold mb-1">Teléfono:</label>
+                <input id="telefono"
+                       type="text"
+                       th:field="*{telefono}"
+                       th:classappend="${#fields.hasErrors('telefono')} ? 'border-red-500' : 'border-gray-300'"
+                       class="w-full border rounded px-3 py-2 focus:outline-none focus:border-blue-500"
+                       placeholder="Ej. +34 600000000">
+                <p th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}" class="text-red-600 text-sm mt-1"></p>
             </div>
 
             <div>
-                <label class="block text-gray-700 font-semibold mb-1">Dirección:</label>
-                <input type="text" th:field="*{direccion}" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-blue-500" placeholder="Ej. Calle Principal 123">
+                <label for="correo" class="block text-gray-700 font-semibold mb-1">Correo Electrónico:</label>
+                <input id="correo"
+                       type="email"
+                       th:field="*{correo}"
+                       th:classappend="${#fields.hasErrors('correo')} ? 'border-red-500' : 'border-gray-300'"
+                       class="w-full border rounded px-3 py-2 focus:outline-none focus:border-blue-500"
+                       placeholder="Ej. correo@example.com">
+                <p th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}" class="text-red-600 text-sm mt-1"></p>
+            </div>
+
+            <div>
+                <label for="direccion" class="block text-gray-700 font-semibold mb-1">Dirección:</label>
+                <input id="direccion"
+                       type="text"
+                       th:field="*{direccion}"
+                       th:classappend="${#fields.hasErrors('direccion')} ? 'border-red-500' : 'border-gray-300'"
+                       class="w-full border rounded px-3 py-2 focus:outline-none focus:border-blue-500"
+                       placeholder="Ej. Calle Principal 123">
+                <p th:if="${#fields.hasErrors('direccion')}" th:errors="*{direccion}" class="text-red-600 text-sm mt-1"></p>
             </div>
 
             <div class="flex justify-end space-x-4 pt-4">

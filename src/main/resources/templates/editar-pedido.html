@@ -1,10 +1,129 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <title>Modificar Pedido - Amway</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-$END$
+<body class="bg-gray-100 font-sans leading-normal tracking-normal min-h-screen flex flex-col justify-between">
+
+<div class="container mx-auto px-6 py-12 max-w-3xl">
+    <div class="bg-white rounded-lg shadow-md p-8">
+        <h2 class="text-2xl font-bold text-gray-800 mb-2">Modificar Pedido #<span th:text="${pedido.pedidoId}"></span></h2>
+        <p class="text-gray-500 text-sm mb-6">Actualiza la fecha, el cliente o los productos asociados a este pedido.</p>
+
+        <form th:action="@{/pedidos/actualizar}" th:object="${pedido}" method="POST" class="space-y-6">
+            <input type="hidden" th:field="*{pedidoId}" />
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2 text-sm">Fecha del Pedido:</label>
+                    <input type="date" th:field="*{fecha}" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-blue-500" required>
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2 text-sm">Cliente:</label>
+                    <select th:field="*{cliente.clienteId}" class="w-full border border-gray-300 rounded px-3 py-2 bg-white focus:outline-none focus:border-blue-500" required>
+                        <option value="">-- Seleccione un cliente --</option>
+                        <option th:each="c : ${clientes}" th:value="${c.clienteId}" th:text="${c.nombre}"></option>
+                    </select>
+                </div>
+            </div>
+
+            <hr>
+
+            <div>
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-bold text-gray-800">Productos del Pedido</h3>
+                    <button type="button" onclick="agregarFilaProducto()" class="bg-green-600 text-white px-3 py-1.5 rounded text-xs font-semibold hover:bg-green-700 transition shadow">
+                        + Añadir Producto
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse text-left text-sm text-gray-600" id="tablaProductos">
+                        <thead class="bg-gray-200 text-gray-700 uppercase text-xs">
+                        <tr>
+                            <th class="p-2">Producto</th>
+                            <th class="p-2 w-28 text-center">Cantidad</th>
+                            <th class="p-2 w-16 text-center">Acción</th>
+                        </tr>
+                        </thead>
+                        <tbody id="filasProductos">
+                        <!-- Si ya existen detalles previos, los cargamos -->
+                        <tr th:if="${detalles != null and !detalles.empty}" th:each="det : ${detalles}" class="border-b">
+                            <td class="p-2">
+                                <select name="productoIds" class="w-full border border-gray-300 rounded px-2 py-1.5 bg-white text-sm focus:outline-none focus:border-blue-500" required>
+                                    <option value="">-- Seleccione un producto --</option>
+                                    <option th:each="prod : ${productos}"
+                                            th:value="${prod.productoId}"
+                                            th:text="${prod.nombre + ' (' + prod.skuAmway + ')'}"
+                                            th:selected="${det.producto.productoId == prod.productoId}">
+                                    </option>
+                                </select>
+                            </td>
+                            <td class="p-2 text-center">
+                                <input type="number" name="cantidades" th:value="${det.cantidad}" min="1" class="w-20 border border-gray-300 rounded px-2 py-1.5 text-center text-sm focus:outline-none focus:border-blue-500" required>
+                            </td>
+                            <td class="p-2 text-center">
+                                <button type="button" onclick="eliminarFila(this)" class="bg-red-500 text-white px-2 py-1 rounded text-xs hover:bg-red-600 transition">X</button>
+                            </td>
+                        </tr>
+                        <!-- Fila por defecto en caso de que no tenga elementos -->
+                        <tr th:if="${detalles == null or detalles.empty}" class="border-b">
+                            <td class="p-2">
+                                <select name="productoIds" class="w-full border border-gray-300 rounded px-2 py-1.5 bg-white text-sm focus:outline-none focus:border-blue-500" required>
+                                    <option value="">-- Seleccione un producto --</option>
+                                    <option th:each="prod : ${productos}" th:value="${prod.productoId}" th:text="${prod.nombre + ' (' + prod.skuAmway + ')'}"></option>
+                                </select>
+                            </td>
+                            <td class="p-2 text-center">
+                                <input type="number" name="cantidades" min="1" value="1" class="w-20 border border-gray-300 rounded px-2 py-1.5 text-center text-sm focus:outline-none focus:border-blue-500" required>
+                            </td>
+                            <td class="p-2 text-center">
+                                <button type="button" onclick="eliminarFila(this)" class="bg-red-500 text-white px-2 py-1 rounded text-xs hover:bg-red-600 transition">X</button>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="flex justify-end space-x-4 pt-4">
+                <a th:href="@{/consultas(filtroTipo='pedidos', clienteId=${pedido.cliente.clienteId})}"
+                   class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600 transition text-sm font-semibold">
+                    Cancelar
+                </a>
+                <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition text-sm font-semibold shadow">
+                    Guardar Cambios
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Script JavaScript para clonar y gestionar filas -->
+<script>
+    function agregarFilaProducto() {
+        const tbody = document.getElementById('filasProductos');
+        const primeraFila = tbody.querySelector('tr');
+        const nuevaFila = primeraFila.cloneNode(true);
+
+        nuevaFila.querySelector('select').value = "";
+        nuevaFila.querySelector('input[type="number"]').value = "1";
+
+        tbody.appendChild(nuevaFila);
+    }
+
+    function eliminarFila(btn) {
+        const tbody = document.getElementById('filasProductos');
+        if (tbody.rows.length > 1) {
+            btn.closest('tr').remove();
+        } else {
+            alert("El pedido debe contener al menos un producto.");
+        }
+    }
+</script>
+
 </body>
 </html>

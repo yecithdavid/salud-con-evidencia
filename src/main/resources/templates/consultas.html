@@ -1,10 +1,155 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <title>Módulo de Consultas y Reportes JPQL</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f6f9; color: #333; }
+        .container { max-width: 1000px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h2 { color: #004080; }
+        .filter-box { background: #f8f9fa; padding: 15px; border-radius: 6px; margin-bottom: 20px; border: 1px solid #ddd; }
+        .filter-box select, .filter-box input { padding: 8px; margin-right: 10px; width: 250px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #004080; color: white; }
+        .btn { padding: 8px 15px; color: white; background-color: #004080; border: none; border-radius: 4px; text-decoration: none; cursor: pointer; }
+        .btn-factura { background-color: #28a745; }
+        .btn-editar { background-color: #d67c1c; }
+        .no-data { text-align: center; padding: 20px; color: #666; font-style: italic; }
+    </style>
 </head>
 <body>
-$END$
+
+<div class="container">
+    <h2>Módulo de Consultas y Reportes</h2>
+
+    <!-- FORMULARIO DE BÚSQUEDA Y FILTROS -->
+    <div class="filter-box">
+        <form method="get" th:action="@{/consultas}">
+            <label for="filtroTipo"><strong>Filtrar por:</strong></label>
+            <select name="filtroTipo" id="filtroTipo" onchange="this.form.submit()">
+                <option value="">-- Seleccione una opción --</option>
+                <option value="pedidos" th:selected="${filtroTipo == 'pedidos'}">Pedidos por Cliente</option>
+                <option value="clientes" th:selected="${filtroTipo == 'clientes'}">Clientes</option>
+                <option value="productos" th:selected="${filtroTipo == 'productos'}">Productos</option>
+            </select>
+
+            <!-- Selector si elige Pedidos -->
+            <div th:if="${filtroTipo == 'pedidos'}" style="margin-top: 10px; display: inline-block;">
+                <label for="clienteId">Cliente:</label>
+                <select name="clienteId" id="clienteId">
+                    <option value="">-- Seleccione Cliente --</option>
+                    <option th:each="cli : ${clientes}"
+                            th:value="${cli.clienteId}"
+                            th:text="${cli.nombre}"
+                            th:selected="${cli.clienteId == clienteSeleccionadoId}">
+                    </option>
+                </select>
+                <button type="submit" class="btn">Buscar</button>
+            </div>
+
+            <!-- Input si elige Clientes o Productos -->
+            <div th:if="${filtroTipo == 'clientes' or filtroTipo == 'productos'}" style="margin-top: 10px; display: inline-block;">
+                <label for="textoBusqueda">Buscar:</label>
+                <input type="text" name="textoBusqueda" id="textoBusqueda" th:value="${textoBusqueda}" placeholder="Escriba aquí...">
+                <button type="submit" class="btn">Buscar</button>
+            </div>
+        </form>
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+
+    <h2>Resultados de la Búsqueda</h2>
+
+    <!-- MENSAJE INICIAL SI NO SE HA FILTRADO NADA -->
+    <div th:if="${filtroTipo == null or filtroType == ''}" class="no-data">
+        Por favor, seleccione un filtro y un criterio de búsqueda arriba para mostrar los resultados.
+    </div>
+
+    <!-- TABLA DE PEDIDOS FILTRADOS -->
+    <div th:if="${esPedidos}">
+        <table>
+            <thead>
+            <tr>
+                <th>ID PEDIDO</th>
+                <th>FECHA</th>
+                <th>TOTAL VP</th>
+                <th>TOTAL PVP (€)</th>
+                <th>ACCIONES</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="pedido : ${pedidosFiltrados}">
+                <td th:text="${pedido.pedidoId}">19</td>
+                <td th:text="${pedido.fecha}">2026-11-17</td>
+                <td th:text="${pedido.totalVp != null ? #numbers.formatDecimal(pedido.totalVp, 1, 2) : '0.00'}">0.00</td>
+                <td th:text="${pedido.totalPvp != null ? #numbers.formatDecimal(pedido.totalPvp, 1, 2) + ' €' : '0.00 €'}">0.00 €</td>
+                <td>
+                    <a th:href="@{/pedidos/factura/{id}(id=${pedido.pedidoId})}" class="btn btn-factura">Ver Factura</a>
+                    <a th:href="@{/pedidos/editar/{id}(id=${pedido.pedidoId})}" class="btn btn-editar">Modificar</a>
+                </td>
+            </tr>
+            <tr th:if="${pedidosFiltrados == null or pedidosFiltrados.empty}">
+                <td colspan="5" class="no-data">No se encontraron pedidos registrados para este cliente.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- TABLA DE CLIENTES FILTRADOS -->
+    <div th:if="${esClientes}">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Teléfono</th>
+                <th>Correo</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="cliente : ${clientesFiltrados}">
+                <td th:text="${cliente.clienteId}">1</td>
+                <td th:text="${cliente.nombre}">Nombre</td>
+                <td th:text="${cliente.telefono}">Tel</td>
+                <td th:text="${cliente.correo}">Email</td>
+            </tr>
+            <tr th:if="${clientesFiltrados == null or clientesFiltrados.empty}">
+                <td colspan="4" class="no-data">No se encontraron clientes con ese criterio.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- TABLA DE PRODUCTOS FILTRADOS -->
+    <div th:if="${esProductos}">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>SKU</th>
+                <th>Nombre</th>
+                <th>PVP</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="producto : ${productosFiltrados}">
+                <td th:text="${producto.productoId}">1</td>
+                <td th:text="${producto.skuAmway}">SKU</td>
+                <td th:text="${producto.nombre}">Producto</td>
+                <td th:text="${producto.precioPvp != null ? #numbers.formatDecimal(producto.precioPvp, 1, 2) + ' €' : '0.00 €'}">0.00 €</td>
+            </tr>
+            <tr th:if="${productosFiltrados == null or productosFiltrados.empty}">
+                <td colspan="4" class="no-data">No se encontraron productos con ese nombre.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div style="margin-top: 25px;">
+        <a href="/pedidos" class="btn">Volver al Control de Pedidos</a>
+    </div>
+</div>
+
 </body>
 </html>

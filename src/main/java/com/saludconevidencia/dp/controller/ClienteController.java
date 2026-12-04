@@ -2,47 +2,55 @@ package com.saludconevidencia.dp.controller;
 
 import com.saludconevidencia.dp.entity.Cliente;
 import com.saludconevidencia.dp.service.ClienteService;
-import org.springframework.beans.factory.annotation.Autowired;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @Controller
+@RequestMapping("/clientes")
 public class ClienteController {
 
-    @Autowired
-    private ClienteService clienteService;
+    private final ClienteService clienteService;
 
-    @GetMapping("/clientes")
+    public ClienteController(ClienteService clienteService) {
+        this.clienteService = clienteService;
+    }
+
+    @GetMapping
     public String listarClientes(Model model) {
         List<Cliente> listaClientes = clienteService.obtenerTodosLosClientes();
         model.addAttribute("clientes", listaClientes);
         return "clientes";
     }
 
-    @GetMapping("/clientes/nuevo")
+    @GetMapping("/nuevo")
     public String mostrarFormularioRegistrar(Model model) {
-        Cliente cliente = new Cliente();
-        model.addAttribute("cliente", cliente);
+        model.addAttribute("cliente", new Cliente());
         return "cliente_form";
     }
 
-    @PostMapping("/clientes")
-    public String guardarCliente(@ModelAttribute("cliente") Cliente cliente) {
+    @PostMapping
+    public String guardarCliente(@Valid @ModelAttribute("cliente") Cliente cliente,
+                                 BindingResult result) {
+        if (result.hasErrors()) {
+            return "cliente_form";
+        }
         clienteService.guardarCliente(cliente);
         return "redirect:/clientes";
     }
 
-    @GetMapping("/clientes/editar/{id}")
+    @GetMapping("/editar/{id}")
     public String mostrarFormularioEditar(@PathVariable Long id, Model model) {
         Cliente cliente = clienteService.obtenerClientePorId(id);
         model.addAttribute("cliente", cliente);
         return "cliente_form";
     }
 
-    @GetMapping("/clientes/eliminar/{id}")
+    @GetMapping("/eliminar/{id}")
     public String eliminarCliente(@PathVariable Long id) {
         clienteService.eliminarCliente(id);
         return "redirect:/clientes";

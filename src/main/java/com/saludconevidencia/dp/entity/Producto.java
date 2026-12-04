@@ -12,52 +12,27 @@ public class Producto {
     @Column(name = "producto_id")
     private Long productoId;
 
-    @Column(name = "sku_amway", nullable = false, unique = true, length = 50)
+    @Column(name = "sku_amway")
     private String skuAmway;
 
-    @Column(name = "nombre", nullable = false, length = 255)
     private String nombre;
 
-    @Column(name = "linea", nullable = false, length = 100)
     private String linea;
 
-    @Column(name = "VP", nullable = false, precision = 10, scale = 2)
-    private BigDecimal pv; // Puntos de Valor
+    private BigDecimal pv; // Puntos
 
-    @Column(name = "VN", nullable = false, precision = 10, scale = 2)
-    private BigDecimal vn; // Volumen de Negocio
+    private BigDecimal vn; // Volumen
 
-    @Column(name = "precio_coste_abo", nullable = false, precision = 10, scale = 2)
-    private BigDecimal precioCosteAbo; // Precio con descuento de distribuidor
+    @Column(name = "precio_abo")
+    private BigDecimal precioAbo;
 
-    @Column(name = "precio_pvp", nullable = false, precision = 10, scale = 2)
-    private BigDecimal precioPvp; // Precio de Venta al Público
+    @Column(name = "precio_pvp")
+    private BigDecimal precioPvp;
 
-    @Column(name = "porcentaje_iva", nullable = false, precision = 5, scale = 2)
-    private BigDecimal porcentajeIva;
-
-    @Column(name = "registro_sanitario", length = 100)
-    private String registroSanitario;
-
-    // --- CONSTRUCTORES ---
     public Producto() {
     }
 
-    public Producto(String skuAmway, String nombre, String linea, BigDecimal pv, BigDecimal vn,
-                    BigDecimal precioCosteAbo, BigDecimal precioPvp, BigDecimal porcentajeIva, String registroSanitario) {
-        this.skuAmway = skuAmway;
-        this.nombre = nombre;
-        this.linea = linea;
-        this.pv = pv;
-        this.vn = vn;
-        this.precioCosteAbo = precioCosteAbo;
-        this.precioPvp = precioPvp;
-        this.porcentajeIva = porcentajeIva;
-        this.registroSanitario = registroSanitario;
-    }
-
-    // --- GETTERS Y SETTERS ---
-
+    // Getters y Setters
     public Long getProductoId() {
         return productoId;
     }
@@ -106,12 +81,12 @@ public class Producto {
         this.vn = vn;
     }
 
-    public BigDecimal getPrecioCosteAbo() {
-        return precioCosteAbo;
+    public BigDecimal getPrecioAbo() {
+        return precioAbo;
     }
 
-    public void setPrecioCosteAbo(BigDecimal precioCosteAbo) {
-        this.precioCosteAbo = precioCosteAbo;
+    public void setPrecioAbo(BigDecimal precioAbo) {
+        this.precioAbo = precioAbo;
     }
 
     public BigDecimal getPrecioPvp() {
@@ -120,21 +95,5 @@ public class Producto {
 
     public void setPrecioPvp(BigDecimal precioPvp) {
         this.precioPvp = precioPvp;
-    }
-
-    public BigDecimal getPorcentajeIva() {
-        return porcentajeIva;
-    }
-
-    public void setPorcentajeIva(BigDecimal porcentajeIva) {
-        this.porcentajeIva = porcentajeIva;
-    }
-
-    public String getRegistroSanitario() {
-        return registroSanitario;
-    }
-
-    public void setRegistroSanitario(String registroSanitario) {
-        this.registroSanitario = registroSanitario;
     }
 }

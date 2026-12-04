@@ -5,16 +5,6 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-<<<<<<< HEAD
-        <version>4.1.1</version>
-        <relativePath/> <!-- lookup parent from repository -->
-    </parent>
-    <groupId>com.infobaena</groupId>
-    <artifactId>clinica</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
-    <name>clinica</name>
-    <description>clinica</description>
-=======
         <version>4.1.2</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
@@ -23,7 +13,6 @@
     <version>0.0.1-SNAPSHOT</version>
     <name>saludconevidencia</name>
     <description>saludconevidencia</description>
->>>>>>> 53ddc47 (Primer commit del proyecto Salud con Evidencia)
     <url/>
     <licenses>
         <license/>
@@ -43,13 +32,6 @@
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>
-<<<<<<< HEAD
-            <artifactId>spring-boot-starter-data-jpa</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-=======
->>>>>>> 53ddc47 (Primer commit del proyecto Salud con Evidencia)
             <artifactId>spring-boot-starter-thymeleaf</artifactId>
         </dependency>
         <dependency>
@@ -73,33 +55,12 @@
             <scope>runtime</scope>
         </dependency>
         <dependency>
-<<<<<<< HEAD
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-validation</artifactId>
-            <version>4.2.0-M2</version>
-            <scope>compile</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-webmvc</artifactId>
-        </dependency>
-        <dependency>
-=======
->>>>>>> 53ddc47 (Primer commit del proyecto Salud con Evidencia)
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <optional>true</optional>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
-<<<<<<< HEAD
-            <artifactId>spring-boot-starter-data-jpa-test</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-=======
->>>>>>> 53ddc47 (Primer commit del proyecto Salud con Evidencia)
             <artifactId>spring-boot-starter-thymeleaf-test</artifactId>
             <scope>test</scope>
         </dependency>
@@ -117,16 +78,6 @@
             <artifactId>spring-boot-starter-webmvc-test</artifactId>
             <scope>test</scope>
         </dependency>
-<<<<<<< HEAD
-        <!-- Source: https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-test -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-test</artifactId>
-            <version>4.2.0-M2</version>
-            <scope>test</scope>
-        </dependency>
-=======
->>>>>>> 53ddc47 (Primer commit del proyecto Salud con Evidencia)
     </dependencies>
 
     <build>

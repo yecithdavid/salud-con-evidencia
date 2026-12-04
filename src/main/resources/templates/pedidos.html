@@ -5,52 +5,83 @@
     <title>Gestión de Pedidos - Amway</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-100 font-sans leading-normal tracking-normal">
+<body class="bg-gray-100 font-sans leading-normal tracking-normal min-h-screen flex flex-col justify-between">
 
-<div class="container mx-auto px-4 py-8">
-    <!-- Encabezado -->
-    <div class="bg-white shadow-md rounded-lg p-6 mb-6 flex justify-between items-center">
+<div>
+    <!-- Barra superior -->
+    <div class="bg-white shadow-sm py-4 px-8 mb-6 flex justify-between items-center">
         <div>
-            <h1 class="text-2xl font-bold text-blue-900">Control de Pedidos Amway</h1>
-            <p class="text-gray-600">Historial de compras, puntos y volumen acumulado.</p>
+            <h1 class="text-2xl font-bold text-gray-800">Control de Pedidos Amway</h1>
+            <p class="text-gray-500 text-sm">Historial de compras, puntos y volumen acumulado.</p>
         </div>
-        <div class="space-x-2">
-            <a th:href="@{/productos}" class="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700 transition font-semibold shadow">Productos</a>
-            <a th:href="@{/clientes}" class="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700 transition font-semibold shadow">Clientes</a>
-            <a th:href="@{/pedidos/nuevo}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition font-semibold shadow">+ Nuevo Pedido</a>
+        <div class="space-x-3">
+            <a th:href="@{/consultas}" class="bg-gray-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-700 transition">Consultas</a>
+            <a th:href="@{/productos}" class="bg-gray-700 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-800 transition">Productos</a>
+            <a th:href="@{/clientes}" class="bg-gray-700 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-800 transition">Clientes</a>
+            <a th:href="@{/pedidos/nuevo}" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 transition">+ Nuevo Pedido</a>
         </div>
     </div>
 
-    <!-- Tabla -->
-    <div class="bg-white shadow-md rounded-lg overflow-hidden">
-        <table class="min-w-full leading-normal">
-            <thead>
-            <tr class="bg-blue-900 text-white text-left text-xs uppercase font-semibold tracking-wider">
-                <th class="px-5 py-3">ID</th>
-                <th class="px-5 py-3">Fecha</th>
-                <th class="px-5 py-3">Cliente</th>
-                <th class="px-5 py-3">Total Puntos (VP)</th>
-                <th class="px-5 py-3">Total Volumen (VN)</th>
-                <th class="px-5 py-3">Total PVP (€)</th>
-                <th class="px-5 py-3 text-center">Acciones</th>
-            </tr>
-            </thead>
-            <tbody class="text-gray-700 text-sm">
-            <tr th:each="pedido : ${pedidos}" class="border-b border-gray-200 hover:bg-gray-50">
-                <td class="px-5 py-4 font-bold text-blue-600" th:text="${pedido.pedidoId}">1</td>
-                <td class="px-5 py-4" th:text="${pedido.fecha}">2026-03-30</td>
-                <td class="px-5 py-4 font-semibold" th:text="${pedido.cliente != null ? pedido.cliente.nombre : 'Venta General'}">Cliente</td>
-                <td class="px-5 py-4 text-green-600 font-bold" th:text="${pedido.totalVp}">0.00</td>
-                <td class="px-5 py-4" th:text="${pedido.totalVn}">0.00</td>
-                <td class="px-5 py-4 font-bold text-gray-900" th:text="${pedido.totalPvp}">0.00</td>
-                <td class="px-5 py-4 text-center">
-                    <a th:href="@{/pedidos/eliminar/{id}(id=${pedido.pedidoId})}" onclick="return confirm('¿Estás seguro de eliminar este pedido?');" class="bg-red-600 text-white px-3 py-1 rounded text-xs hover:bg-red-700 transition font-semibold">Eliminar</a>
-                </td>
-            </tr>
-            </tbody>
-        </table>
+    <!-- Tabla de Pedidos -->
+    <div class="container mx-auto px-8">
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <table class="w-full border-collapse text-left text-sm text-gray-600">
+                <thead class="bg-blue-900 text-white uppercase text-xs">
+                <tr>
+                    <th class="p-3">ID</th>
+                    <th class="p-3">Fecha</th>
+                    <th class="p-3">Cliente</th>
+                    <th class="p-3">Total Puntos (VP)</th>
+                    <th class="p-3">Total PVP (€)</th>
+                    <th class="p-3 text-center">Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="p : ${pedidos}" class="border-b hover:bg-gray-50">
+                    <td class="p-3 font-semibold text-gray-800" th:text="${p.pedidoId}"></td>
+                    <td class="p-3" th:text="${p.fecha}"></td>
+
+                    <!-- Nombre del cliente como enlace directo -->
+                    <td class="p-3 font-medium text-blue-600 hover:underline">
+                        <a th:if="${p.cliente != null}"
+                           th:href="@{/consultas(filtroTipo='pedidos', clienteId=${p.cliente.clienteId})}"
+                           th:text="${p.cliente.nombre}">Cliente</a>
+                        <span th:if="${p.cliente == null}" class="text-gray-400">Sin cliente</span>
+                    </td>
+
+                    <td class="p-3 text-blue-600 font-semibold" th:text="${p.totalVp}"></td>
+                    <td class="p-3 font-semibold text-gray-900" th:text="${p.totalPvp}"></td>
+
+                    <!-- Botones de Acción -->
+                    <td class="p-3 text-center space-x-2">
+                        <a th:href="@{/pedidos/detalle/{id}(id=${p.pedidoId})}"
+                           class="bg-blue-600 text-white px-2.5 py-1 rounded text-xs font-semibold hover:bg-blue-700 transition shadow">
+                            Ver Productos
+                        </a>
+                        <a th:href="@{/pedidos/editar/{id}(id=${p.pedidoId})}"
+                           class="bg-amber-600 text-white px-2.5 py-1 rounded text-xs font-semibold hover:bg-amber-700 transition shadow">
+                            Modificar
+                        </a>
+                        <a th:href="@{/pedidos/eliminar/{id}(id=${p.pedidoId})}"
+                           onclick="return confirm('¿Estás seguro de eliminar este pedido?');"
+                           class="bg-red-600 text-white px-2.5 py-1 rounded text-xs font-semibold hover:bg-red-700 transition shadow">
+                            Eliminar
+                        </a>
+                    </td>
+                </tr>
+                <tr th:if="${pedidos == null or pedidos.empty}">
+                    <td colspan="6" class="p-6 text-center text-gray-400">No hay pedidos registrados en el sistema.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
+
+<!-- Pie de página -->
+<footer class="bg-white border-t border-gray-200 py-4 text-center text-gray-500 text-sm mt-12">
+    Módulo de Pedidos - Amway
+</footer>
 
 </body>
 </html>
